@@ -86,7 +86,9 @@ find_package(Torch REQUIRED)
 ## **TorchFace Installation**
 * Follow the usual build process to generate `libTorchFace.so` library under `/build/lib/TorchFace/` directory
 ```
+cd TorchFace
 mkdir build
+cd build
 cmake ..
 make
 ```
