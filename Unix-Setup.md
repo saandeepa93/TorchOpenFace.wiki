@@ -139,7 +139,7 @@ make PREFIX=<your-install-dir> install
 export LD_LIBRARY_PATH=<your-install-dir>/lib/:$LD_LIBRARY_PATH
 ```
 
-  * In your CMakeLists.txt, find OpenCV using the following line
+  * In your CMakeLists.txt, find OpenBLAS using the following line
   ```
   find_package(OpenBLAS REQUIRED PATHS "<your-install-dir>/lib/cmake/openblas" NO_DEFAULT_PATH)
   ```
