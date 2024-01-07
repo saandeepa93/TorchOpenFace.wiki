@@ -120,6 +120,29 @@ find_package(Torch REQUIRED)
           PATHS "<your-install-dir>/lib/cmake/opencv4/" NO_DEFAULT_PATH )
   ```
 
+## **OpenBLAS Installation**
+
+* Build OpenBLAS from source.
+```
+# download the OpenBLAS source
+git clone https://github.com/xianyi/OpenBLAS
+
+# compile the library
+cd OpenBLAS && make FC=gfortran
+
+# install the library
+make PREFIX=<your-install-dir> install
+```
+
+* Update system path information
+```
+export LD_LIBRARY_PATH=<your-install-dir>/lib/:$LD_LIBRARY_PATH
+```
+
+  * In your CMakeLists.txt, find OpenCV using the following line
+  ```
+  find_package(OpenBLAS REQUIRED PATHS "<your-install-dir>/lib/cmake/openblas" NO_DEFAULT_PATH)
+  ```
 
 ## **TorchFace Installation**
 * Follow the usual build process to generate `libTorchFace.so` library under `/build/lib/TorchFace/` directory
