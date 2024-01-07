@@ -15,7 +15,7 @@ To support these external libraries, the torchlib libraries must be `CXX_ABI` en
 
 However, This wont support using the shared objects in the PyTorch files (`.py`) because PyTorch by default is `CXX_ABI` disabled. The only way to enable is to build PyTorch from source. 
 
-**Therefore, you should build the latest PyTorch from source and enable `CXX_ABI` manually. Once you build PyTorch from source, you donot need a separate installation of libtorch as well.**
+**Therefore, you should build the latest PyTorch from source and enable `CXX_ABI` manually. Once you build PyTorch from source, you donot need a separate installation of libtorch.**
 
 ### **Build PyTorch from source**
 * Ensure you have a clean installation of CUDA and nvcc. Check both versions by running the below command. Any error in either commands means they are not installed correctly.
@@ -31,7 +31,7 @@ nvcc --version
 
 * Once installed, to access torchlib inside your cpp file, simply edit the `CMAKE_PREFIX_PATH` to directory where PyTorch was cloned to and built
 ```
-SET(CMAKE_PREFIX_PATH <PyTorch-install_directory)
+SET(CMAKE_PREFIX_PATH <PyTorch-install_directory>)
 find_package(Torch REQUIRED)
 ```
 
@@ -110,8 +110,8 @@ find_package(Torch REQUIRED)
 
   * Configure Your Environment:
   ```
-  export LD_LIBRARY_PATH=/home/username/local/lib:$LD_LIBRARY_PATH
-  export PKG_CONFIG_PATH=/home/username/local/lib/pkgconfig:$PKG_CONFIG_PATH
+  export LD_LIBRARY_PATH=<your-install-dir>/lib:$LD_LIBRARY_PATH
+  export PKG_CONFIG_PATH=<your-install-dir>/lib/pkgconfig:$PKG_CONFIG_PATH
   ```
 
   * In your CMakeLists.txt, find OpenCV using the following line
