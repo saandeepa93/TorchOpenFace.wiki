@@ -1,9 +1,6 @@
 
 # **Installation**
 
-### **OpenFace Dependency Installation**
-Follow the detailed steps of [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki/Unix-Installation#dependency-installation) dependency installation. *Skip the dlib installation step as it needs to be installed from source. Additionally, you do not need to actually install OpenFace, just the dependencies*
-
 ### **Pytorch/Torchlib Setup**
 
 #### **Some Background**
@@ -34,6 +31,11 @@ nvcc --version
 SET(CMAKE_PREFIX_PATH <PyTorch-install_directory>)
 find_package(Torch REQUIRED)
 ```
+
+
+## **OpenFace Dependency Installation without sudo**
+* Sometimes, the machines we work on does not allow us to install any libraries in the install paths (`sudo apt-get <some-lib>`). OpenFace is one such tool. However, you can circumvent this by installing its three key components (dlib, OpenCV, OpenBLAS) locally from source. This assumes that the machine has gcc compiler and other basic dependencies available, which is the case for most Linux machines.
+
 
 ## **Dlib Installation (credits to [perplexity](https://www.perplexity.ai/))**
   #### If you try to run dlib libraries, it throws an error. For this reason, you have to compile dlib from source and additionally install it locally (to remove sudo dependency). To compile dlib as a shared library using CMake  without sudo, you can follow these steps:
