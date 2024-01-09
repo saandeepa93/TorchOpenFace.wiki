@@ -149,6 +149,7 @@ export LD_LIBRARY_PATH=<your-install-dir>/lib/:$LD_LIBRARY_PATH
   ```
 
 
+
 ## **TorchFace Installation**
 * Follow the usual build process to generate `libTorchFace.so` library under `/build/lib/TorchFace/` directory
 ```
