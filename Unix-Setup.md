@@ -143,10 +143,12 @@ export LD_LIBRARY_PATH=<your-install-dir>/lib/:$LD_LIBRARY_PATH
   ```
   find_package(OpenBLAS REQUIRED PATHS "<your-install-dir>/lib/cmake/openblas" NO_DEFAULT_PATH)
   ```
-  * Link the libraries
-  ```
-  target_link_libraries(TorchFace ${OpenBLAS_LIBRARIES})
-  ```
+* Due to version change in OpenBLAS installation, the libraries are found in `OpenBLAS_LIBRARIES` instead of `OpenBLAS_LIB`. Update this variable in any CMakeList file while linking OpenBLAS libraries
+
+```
+target_link_libraries(<your-project> PUBLIC  ${OpenBLAS_LIBRARIES})
+```
+
 
 
 
