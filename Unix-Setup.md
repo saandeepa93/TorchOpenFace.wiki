@@ -121,6 +121,20 @@ find_package(Torch REQUIRED)
   ```
 
 ## **OpenBLAS Installation**
+* You need gfortran compiler to compile OpenBLAS from source. Check whether your machine has it.
+```
+gfortran --version
+```
+
+if the above command returns an error, install it by running.
+```
+conda install -c conda-forge gfortran
+```
+
+* you can find the install path of gfortran by 
+```
+which gfortran
+```
 
 * Build OpenBLAS from source.
 ```
@@ -128,9 +142,17 @@ find_package(Torch REQUIRED)
 git clone https://github.com/xianyi/OpenBLAS
 
 # compile the library
-cd OpenBLAS && make FC=gfortran
+cd OpenBLAS
+make FC=<output-of-which-gfortran>
 
-# install the library
+```
+* If the make command throws a `TARGET Error`, it needs a specific cpu TARGET. The most common CPU TARGET is `NEHALEM` for intel. You can try that.
+```
+make TARGET=NEHALEM FC=<output-of-which-gfortran>
+```
+
+* Install the library
+```
 make PREFIX=<your-install-dir> install
 ```
 
@@ -139,17 +161,15 @@ make PREFIX=<your-install-dir> install
 export LD_LIBRARY_PATH=<your-install-dir>/lib/:$LD_LIBRARY_PATH
 ```
 
-  * In your CMakeLists.txt, find OpenBLAS using the following line
+  * In your CMakeLists.txt, find OpenCV using the following line
   ```
   find_package(OpenBLAS REQUIRED PATHS "<your-install-dir>/lib/cmake/openblas" NO_DEFAULT_PATH)
   ```
 * Due to version change in OpenBLAS installation, the libraries are found in `OpenBLAS_LIBRARIES` instead of `OpenBLAS_LIB`. Update this variable in any CMakeList file while linking OpenBLAS libraries
 
 ```
-target_link_libraries(<your-project> PUBLIC  ${OpenBLAS_LIBRARIES})
+target_link_libraries(LandmarkDetector PUBLIC ${OpenCV_LIBS} ${OpenBLAS_LIBRARIES})
 ```
-
-
 
 
 ## **TorchFace Installation**
