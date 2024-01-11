@@ -132,7 +132,7 @@ gfortran --version
 
 if the above command returns an error, install it by running.
 ```
-conda install -c conda-forge gfortran
+conda install -c conda-forge gfortran_linux-64
 ```
 
 * you can find the install path of gfortran by 
