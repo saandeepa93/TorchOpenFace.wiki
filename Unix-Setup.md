@@ -102,6 +102,8 @@ find_package(Torch REQUIRED)
   -D BUILD_EXAMPLES=OFF \
   -D BUILD_TESTS=OFF \
   -D WITH_CUDA=OFF \
+-DOpenBLAS_INCLUDE_DIR=/data/scanavan/saandeep/OpenFace/installs/OpenBLAS/include \
+-DOpenBLAS_LIB=/data/scanavan/saandeep/OpenFace/installs/OpenBLAS/lib/libopenblas.so \
   ..
   ```
 
