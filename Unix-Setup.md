@@ -187,4 +187,66 @@ make
 ```
 
 
+# **STEPS in GAIVI**
+
+## **Conda**
+
+* It is important to run all compilations within conda. This isolates any dependency on system libraries which might be of previous versions.
+
+* Create conda environment in a public directory so that it can be accessible by other users without need for separate compilation.
+```
+conda create -p <public-dir>/openface python=3.10
+conda activate <public-dir>/openface
+```
+
+* Install cmake, gcc, and gfortran within conda
+```
+conda install -y cmake
+
+conda install -c anaconda -y gcc_linux-64
+conda install -c anaconda -y gxx_linux-64
+
+conda install -c conda-forge -y gfortran
+```
+
+* While running any cmake command, use conda installed C++ compilers
+```
+which x86_64-conda_cos6-linux-gnu-g++ (versions may vary)
+cmake -DCMAKE_CXX_COMPILER=/path/to/your/compiler ..
+```
+
+* For OpenCV compilation, it is also necessary to install LAPACK (MKL)
+```
+conda install -y mkl mkl-include
+```
+
+* Create public install dirs
+```
+mkdir <public-dir>/opencv
+mkdir <public-dir>/OpenBLAS
+mkdir <public-dir>/dlib
+```
+
+## **OpenBLAS**
+
+* clone and build OpenBLAS from source. Specify a CPU target explicitly
+```
+git clone https://github.com/xianyi/OpenBLAS
+cd OpenBLAS
+make TARGET=NEHALEM FC=<output-of-`which gfortran`>
+```
+
+* Install in a given path
+```
+make PREFIX=<OpenBLAS-install-dir> install
+```
+
+* Update system paths
+```
+export LD_LIBRARY_PATH=<OpenBLAS-install-dir>/lib/:$LD_LIBRARY_PATH
+```
+
+## **OpenCV**
+
+
 
