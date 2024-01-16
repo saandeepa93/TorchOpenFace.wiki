@@ -1,7 +1,5 @@
 
-# **Unix Setup**
-
-# **CONDA**
+# **CONDA setup**
 
 * Ensure everydependency is isolated inside conda environment. This include C++, PyTorch, Torchvision and CUDA.
 
