@@ -41,6 +41,11 @@ mkdir build
 cd build
 ```
 
+* Install dependencies (If it throws related error)
+```
+conda install -c conda-forge gtk2
+```
+
 * Build it using
 ```
 cmake -D CMAKE_BUILD_TYPE=RELEASE \
