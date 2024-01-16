@@ -56,6 +56,8 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 -D WITH_V4L=ON \
 -D OPENCV_PYTHON3_INSTALL_PATH=<install_dir>/OpenCV-4.1.0-py3/lib/python3.5/site-packages \
 -D BUILD_TIFF=ON \
+-D JPEG_INCLUDE_DIR=/home/r/rra-saandeepaath/.conda/envs/openface/include \
+-D JPEG_LIBRARY=/home/r/rra-saandeepaath/.conda/envs/openface/lib/libjpeg.so \
 -D ENABLE_PRECOMPILED_HEADERS=OFF \
 -D BUILD_EXAMPLES=ON ..
 
