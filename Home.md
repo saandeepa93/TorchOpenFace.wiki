@@ -92,8 +92,8 @@ conda activate /data/scanavan/saandeep/OpenFace2.0/envs/openface
 ```
 conda install gcc_linux-64=11.2.0 gxx_linux-64=11.2.0
 conda install cmake tbb jpeg libpng libtiff mkl mkl-include
-EXPORT CC=/data/scanavan/saandeep/OpenFace2.0/envs/openface/bin/x86_64-conda-linux-gnu-cc
-EXPORT CXX=/data/scanavan/saandeep/OpenFace2.0/envs/openface/bin/x86_64-conda-linux-gnu-c++
+echo export CC="/data/scanavan/saandeep/OpenFace2.0/envs/openface/bin/x86_64-conda-linux-gnu-cc" >> ~/.bashrc
+echo export CXX=/data/scanavan/saandeep/OpenFace2.0/envs/openface/bin/x86_64-conda-linux-gnu-c++ >> ~/.bashrc
 source ~/.bashrc
 ```
 
