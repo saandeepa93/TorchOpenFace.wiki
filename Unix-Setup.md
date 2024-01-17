@@ -111,12 +111,13 @@ cd build
 * Build it and explicitly set the paths of external libs installed within conda env locally.
 ```
 cmake \
--D OpenBLAS_LIB=/data/scanavan/saandeep/OpenFace2.0/envs/openface/lib/libopenblas.so \
--D OpenBLAS_INCLUDE_DIR=/data/scanavan/saandeep/OpenFace2.0/envs/openface/include \
--D OpenCV_DIR=<install_dir>/OpenCV-4.1.0/lib64/cmake/opencv4 \
--D OpenCV_LIBRARIES=<install_dir>/OpenCV-4.1.0/lib64 \
--D OpenCV_INCLUDE_DIRS=<install_dir>/OpenCV-4.1.0/include \
--D dlib_DIR=<install_dir>/dlib/usr/local/lib64/cmake/dlib \
+-D OpenBLAS_DIR=/home/r/rra-saandeepaath/.conda/envs/openface/lib/cmake/openblas \
+-D OpenBLAS_LIB=/home/r/rra-saandeepaath/.conda/envs/openface/lib/libopenblas.so \
+-D OpenBLAS_INCLUDE_DIR=/home/r/rra-saandeepaath/.conda/envs/openface/include \
+-D OpenCV_DIR=/shares/rra_sarkar-2135-1003-00/faces/OpenFace/installs/OpenCV-4.1.0/lib64/cmake/opencv4 \
+-D OpenCV_LIBRARIES=/shares/rra_sarkar-2135-1003-00/faces/OpenFace/installs/OpenCV-4.1.0/lib64 \
+-D OpenCV_INCLUDE_DIRS=/shares/rra_sarkar-2135-1003-00/faces/OpenFace/installs/OpenCV-4.1.0/include \
+-D dlib_DIR=/shares/rra_sarkar-2135-1003-00/faces/OpenFace/installs/dlib/usr/local/lib64/cmake/dlib \
 ..
 
 make
