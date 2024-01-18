@@ -51,15 +51,21 @@ conda install -c anaconda pkg-config ffmpeg gtk2 tbb tbbtiff
 * Build it using
 ```
 cmake -D CMAKE_BUILD_TYPE=RELEASE \
--D CMAKE_INSTALL_PREFIX=<install_dir>/OpenCV-"4.1.0" \
+-D CMAKE_INSTALL_PREFIX=/shares/rra_sarkar-2135-1003-00/faces/OpenFace/installs/OpenCV-"4.1.0" \
 -D INSTALL_C_EXAMPLES=ON \
 -D INSTALL_PYTHON_EXAMPLES=ON \
 -D WITH_TBB=ON \
 -D WITH_V4L=ON \
--D OPENCV_PYTHON3_INSTALL_PATH=<install_dir>/OpenCV-4.1.0-py3/lib/python3.5/site-packages \
+-D OPENCV_PYTHON3_INSTALL_PATH=/shares/rra_sarkar-2135-1003-00/faces/OpenFace/installs/OpenCV-4.1.0-py3/lib/python3.5/site-packages \
 -D BUILD_TIFF=ON \
--D JPEG_INCLUDE_DIR=/data/scanavan/saandeep/OpenFace2.0/envs/openface/include \
--D JPEG_LIBRARY=/data/scanavan/saandeep/OpenFace2.0/envs/openface/lib/libjpeg.so \
+-D JPEG_INCLUDE_DIR=/home/r/rra-saandeepaath/.conda/envs/openface/include \
+-D JPEG_LIBRARY=/home/r/rra-saandeepaath/.conda/envs/openface/lib/libjpeg.so \
+-D PNG_LIBRARY=/home/r/rra-saandeepaath/.conda/envs/openface/lib/libpng.so \
+-D PNG_PNG_INCLUDE_DIR=/home/r/rra-saandeepaath/.conda/envs/openface/include \
+-D ZLIB_LIBRARY=/home/r/rra-saandeepaath/.conda/envs/openface/lib/libz.so \
+-D ZLIB_INCLUDE_DIR=/home/r/rra-saandeepaath/.conda/envs/openface/include \
+-D GTK2_INCLUDE_DIRS=/home/r/rra-saandeepaath/.conda/envs/openface/include/gtk-2.0 \
+-D GTK2_LIBRARIES=/home/r/rra-saandeepaath/.conda/envs/openface/lib/libgtk-x11-2.0.so \
 -D ENABLE_PRECOMPILED_HEADERS=OFF \
 -D BUILD_EXAMPLES=ON ..
 
