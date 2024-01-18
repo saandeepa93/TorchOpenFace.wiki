@@ -44,6 +44,8 @@ cd build
 * Install dependencies (If it throws related error)
 ```
 conda install -c conda-forge gtk2
+conda install -c anaconda pkg-config ffmpeg gtk2 tbb tbbtiff
+
 ```
 
 * Build it using
